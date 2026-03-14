@@ -1,2 +1,22 @@
 # postgresql
-Here will be posted a few useful tips for postgresql
+
+## Вручную настроить репозиторий:
+### Импортировать ключ подписи репозитория:
+```bash
+sudo apt install curl ca-certificates
+sudo install -d /usr/share/postgresql-common/pgdg
+sudo curl -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc --fail https://www.postgresql.org/media/keys/ACCC4CF8.asc 
+```
+### Создать файл конфигурации репозитория:
+```bash
+. /etc/os-release
+sudo sh -c "echo 'deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $VERSION_CODENAME-pgdg main' > /etc/apt/sources.list.d/pgdg.list" 
+```
+### Обновить списки пакетов:
+```bash
+sudo apt update 
+```
+## Установить PostgreSQL 18 (заменить «18» на нужную версию):
+```bash
+sudo apt install postgresql-18
+```
